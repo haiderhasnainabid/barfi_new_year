@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Barfi ✨</title>
+<style>
+:root{--pink:#ff6f9f;--deep:#a52d62;--cream:#fff8f5;--ink:#542b40}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at top,#ffe1ec,#fff7f4 58%,#f9dce7);color:var(--ink);min-height:100vh}
+.page{display:none;min-height:100vh;padding:28px 18px 90px;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.page.active{display:flex}
+.panel{width:min(680px,100%);background:#ffffffd9;border:1px solid #fff;box-shadow:0 18px 55px #9d3b6320;border-radius:28px;padding:clamp(24px,5vw,48px);position:relative;z-index:2}
+h1{font-size:clamp(2rem,6vw,3.3rem);color:var(--deep);margin:8px 0 16px}h2{color:var(--deep);font-size:clamp(1.5rem,4vw,2.2rem)}p{font-size:1.12rem;line-height:1.7}
+button,.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(135deg,#ff79a8,#d94e83);color:white;font-size:1rem;cursor:pointer;box-shadow:0 7px 18px #d94e8340;text-decoration:none;display:inline-block;margin:7px;transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}input{font:inherit;padding:14px 18px;border:2px solid #f4b4cb;border-radius:14px;outline:none;text-align:center;width:min(300px,100%);background:#fff}
+.small{font-size:.92rem;color:#98617a}.error{color:#b32358;min-height:24px}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:10px;background:#fffaf0eF;backdrop-filter:blur(12px);border-top:1px solid #f5d5e0}
+.nav button{font-family:Arial,sans-serif;font-size:.78rem;padding:9px 12px;margin:2px;box-shadow:none}.nav button:disabled{opacity:.35;cursor:not-allowed}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:700 .72rem Arial;color:#c05b82}.heart{font-size:2rem;color:#ee6997}.firework{position:absolute;font-size:2rem;animation:pop 1.7s infinite alternate;opacity:.75}.f1{top:9%;left:9%}.f2{top:15%;right:8%;animation-delay:.4s}.f3{bottom:16%;left:13%;animation-delay:.8s}.f4{bottom:12%;right:12%;animation-delay:1.1s}@keyframes pop{from{transform:scale(.65) rotate(-12deg);opacity:.35}to{transform:scale(1.3) rotate(12deg);opacity:1}}
+.balloons{display:grid;grid-template-columns:repeat(2,minmax(110px,1fr));gap:20px;margin:28px auto;max-width:420px}.balloon{height:145px;border-radius:55% 55% 48% 48%;display:flex;align-items:center;justify-content:center;color:white;font:700 1.5rem Arial;cursor:pointer;position:relative;box-shadow:inset -12px -10px 20px #00000012,0 9px 18px #00000015;transition:.2s}.balloon:after{content:"";position:absolute;bottom:-23px;width:1px;height:25px;background:#ad8292}.balloon:hover{transform:translateY(-7px)}.b1{background:#f26e9d}.b2{background:#8c9eea}.b3{background:#f4b34f}.b4{background:#75c7b4}.wish{min-height:54px;background:#fff3f7;border-radius:16px;padding:15px;margin-top:14px}
+.game-options,.quiz-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.result{font-weight:bold;color:#b13b6d;min-height:30px;margin-top:15px}.letter{background:#fff4df;border:2px solid #e9c58e;border-radius:12px;padding:25px;text-align:left;line-height:1.8;box-shadow:0 8px 20px #9c6b2520;max-height:0;opacity:0;overflow:hidden;transition:max-height 1s,opacity .7s,padding .7s}.letter.open{max-height:650px;opacity:1;padding:25px}.envelope{font-size:4rem;cursor:pointer;display:inline-block;transition:.2s}.envelope:hover{transform:scale(1.1) rotate(-4deg)}
+.sparkle{color:#df6795}.footer-note{font-size:.85rem;color:#9b7183;margin-top:22px}
+@media(max-width:420px){.nav button{padding:8px 9px;font-size:.7rem}.balloon{height:125px}}
+</style>
+</head>
+<body>
+<section class="page active" id="p1"><div class="panel">
+<div class="eyebrow">A tiny surprise awaits</div><div class="heart">♡</div>
+<h1>Just for you, Barfi</h1><p>This little world is locked with a special word. Enter the secret to open it.</p>
+<input id="password" type="password" placeholder="Enter the secret word" autocomplete="off">
+<br><button onclick="unlock()">Unlock my surprise 🔐</button><div class="error" id="lockError"></div>
+<p class="small">Hint: the sweetest name 😉</p></div></section>
+
+<section class="page" id="p2"><span class="firework f1">🎆</span><span class="firework f2">✨</span><span class="firework f3">🎇</span><span class="firework f4">💫</span>
+<div class="panel"><div class="eyebrow">A fresh chapter begins</div><h1>Happy New Year,<br>my Barfi! 🎉</h1>
+<p>May this year bring you peaceful days, big smiles, beautiful surprises, and countless reasons to feel proud of yourself.</p><p>Here’s to more laughter, more memories, and little moments that make life sweeter. 🥂</p><div class="heart">♥ ♥ ♥</div></div></section>
+
+<section class="page" id="p3"><div class="panel"><div class="eyebrow">Four little wishes</div><h1>Pop a balloon 🎈</h1><p>Tap each balloon to reveal a wish made just for you.</p>
+<div class="balloons">
+<div class="balloon b1" onclick="popWish(0,this)">1</div><div class="balloon b2" onclick="popWish(1,this)">2</div>
+<div class="balloon b3" onclick="popWish(2,this)">3</div><div class="balloon b4" onclick="popWish(3,this)">4</div></div>
+<div class="wish" id="wishBox">Your wishes will appear here…</div></div></section>
+
+<section class="page" id="p4"><div class="panel"><div class="eyebrow">A very serious compatibility test</div><h1>The Barfi Challenge 😄</h1>
+<p>Someone says, “I’m not hungry,” then steals your fries. What do you do?</p>
+<div class="game-options"><button onclick="gameAnswer(0)">Protect the fries! 🍟</button><button onclick="gameAnswer(1)">Offer the whole plate 😂</button><button onclick="gameAnswer(2)">Order another portion together 💗</button></div>
+<div class="result" id="gameResult">Choose wisely. This is extremely scientific.</div>
+<button onclick="resetGame()">Play again ↻</button></div></section>
+
+<section class="page" id="p5"><div class="panel"><div class="eyebrow">Sealed with care</div><h1>A letter for you 💌</h1><p>Tap the envelope to open your letter.</p>
+<div class="envelope" onclick="openLetter()" role="button" aria-label="Open letter">💌</div>
+<div class="letter" id="loveLetter"><p><b>Dear Barfi,</b></p>
+<p>I hope you always remember how much joy your presence can bring. Your little ways, your laughter, and the conversations we share can turn an ordinary day into a lovely memory.</p>
+<p>I’m wishing you a year full of growth, good health, confidence, and happiness. I hope we keep treating each other with kindness, patience, and respect—and keep finding reasons to laugh together.</p>
+<p>Thank you for being a sweet part of my world. Keep being wonderfully you.</p><p><b>With warm wishes,</b><br>Your favourite fries-sharer (hopefully) ♡</p></div></div></section>
+
+<section class="page" id="p6"><div class="panel"><div class="eyebrow">A promise worth keeping</div><h1>One heartfelt wish 🤍</h1>
+<p>My wish for us is simple: may we always be honest with each other, stay loyal, and choose respect even when things get difficult.</p>
+<p>May we communicate instead of assuming, understand instead of judging, and support each other’s dreams without holding each other back.</p>
+<p>Let trust be our strength, kindness our habit, and laughter our favourite language. No perfection needed—just sincerity, effort, and care from both sides.</p><div class="heart">♡</div></div></section>
+
+<section class="page" id="p7"><div class="panel"><div class="eyebrow">A tiny quiz</div><h1>How well do you know us? 💞</h1><div id="quizArea"><p id="question">What should every good day include?</p><div class="quiz-options" id="quizOptions"></div><div class="result" id="quizResult"></div></div><p class="small">No marks, no pressure—just for fun.</p></div></section>
+
+<section class="page" id="p8"><div class="panel"><div class="eyebrow">Your turn, Barfi</div><h1>Make a little wish ✨</h1>
+<p>Think of one wish for this new year—something you hope to experience, achieve, or feel.</p>
+<p>When you’re ready, send it to me on WhatsApp. I’d love to read it.</p>
+<a class="btn" id="whatsappLink" href="https://wa.me/923177443610?text=My%20New%20Year%20wish%20is%3A%20" target="_blank" rel="noopener">Send your wish on WhatsApp 💚</a>
+<p class="footer-note">May your wish find its way to you. Happy New Year! ♡</p></div></section>
+
+<nav class="nav" aria-label="Page navigation">
+<button onclick="go(1)">1 · Lock</button><button onclick="go(2)">2 · New Year</button><button onclick="go(3)">3 · Wishes</button><button onclick="go(4)">4 · Game</button><button onclick="go(5)">5 · Letter</button><button onclick="go(6)">6 · Promise</button><button onclick="go(7)">7 · Quiz</button><button onclick="go(8)">8 · Your wish</button>
+</nav>
+<script>
+let unlocked=false,current=1;
+function unlock(){const v=document.getElementById('password').value.trim().toLowerCase();if(v==='barfi'){unlocked=true;document.getElementById('lockError').textContent='';go(2)}else{document.getElementById('lockError').textContent='Not quite! Try the sweetest name again. 💗'}}
+function go(n){if(n!==1&&!unlocked){document.getElementById('lockError').textContent='Unlock the surprise first with the secret word.';show(1);return}show(n)}
+function show(n){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('p'+n).classList.add('active');current=n;window.scrollTo({top:0,behavior:'smooth'});if(n===7)renderQuiz()}
+const wishes=['May your days be full of happiness and your heart feel light. 🌸','May your hard work turn into success and your dreams feel closer. ⭐','May you always have good health, genuine people, and peaceful moments. 🫶','May you never run out of courage, confidence, or reasons to smile. 💖'];
+function popWish(i,el){document.getElementById('wishBox').textContent=wishes[i];el.textContent='♥';el.style.opacity='.65';}
+function gameAnswer(i){const msgs=['A brave choice! The fries may need security now. 😂','Generosity level: legendary. But save at least one for yourself!','Correct answer: teamwork makes the dream work… and gets extra fries. 💗'];document.getElementById('gameResult').textContent=msgs[i]}
+function resetGame(){document.getElementById('gameResult').textContent='Choose wisely. This is extremely scientific.'}
+const questions=[{q:'What should every good day include?',a:['A little laughter','A mountain of homework','A phone with 1% battery'],correct:0,why:'Exactly! A little laughter makes everything brighter. 😊'},{q:'If we disagree, what is the best move?',a:['Stop talking forever','Listen and talk kindly','Start a debate tournament'],correct:1,why:'Yes—kind communication wins. 🤍'},{q:'What is the best kind of surprise?',a:['A thoughtful little gesture','A surprise exam','A missing sock'],correct:0,why:'A thoughtful gesture can make someone’s whole day. 💞'}];
+let qi=0;
+function renderQuiz(){const q=questions[qi];document.getElementById('question').textContent=q.q;document.getElementById('quizResult').textContent='';const box=document.getElementById('quizOptions');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){const q=questions[qi];document.getElementById('quizResult').textContent=i===q.correct?q.why:'Nice try! The best answer is: '+q.a[q.correct]+'.';setTimeout(()=>{qi=(qi+1)%questions.length;renderQuiz()},1700)}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body></html>
