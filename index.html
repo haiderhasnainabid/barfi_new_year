@@ -57,7 +57,7 @@ button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}input
 <p>May we communicate instead of assuming, understand instead of judging, and support each other’s dreams without holding each other back.</p>
 <p>Let trust be our strength, kindness our habit, and laughter our favourite language. No perfection needed—just sincerity, effort, and care from both sides.</p><div class="heart">♡</div></div></section>
 
-<section class="page" id="p7"><div class="panel"><div class="eyebrow">A tiny quiz</div><h1>How well do you know us? 💞</h1><div id="quizArea"><p id="question">What should every good day include?</p><div class="quiz-options" id="quizOptions"></div><div class="result" id="quizResult"></div></div><p class="small">No marks, no pressure—just for fun.</p></div></section>
+<section class="page" id="p7"><div class="panel"><div class="eyebrow">A tiny quiz</div><h1>How well do you know us? 💞</h1><div id="quizArea"><p id="question">What should every good day include?</p><div class="quiz-options" id="quizOptions"></div><div class="result" id="quizResult"></div><div id="quizFinal" hidden><h2 id="scoreHeading">Your result 💗</h2><p id="scoreText"></p><a class="btn" id="quizWhatsApp" href="#" target="_blank" rel="noopener">Send my quiz result on WhatsApp 💚</a><br><button onclick="restartQuiz()">Play quiz again ↻</button></div></div><p class="small">No marks, no pressure—just for fun.</p></div></section>
 
 <section class="page" id="p8"><div class="panel"><div class="eyebrow">Your turn, Barfi</div><h1>Make a little wish ✨</h1>
 <p>Think of one wish for this new year—something you hope to experience, achieve, or feel.</p>
@@ -78,9 +78,40 @@ function popWish(i,el){document.getElementById('wishBox').textContent=wishes[i];
 function gameAnswer(i){const msgs=['A brave choice! The fries may need security now. 😂','Generosity level: legendary. But save at least one for yourself!','Correct answer: teamwork makes the dream work… and gets extra fries. 💗'];document.getElementById('gameResult').textContent=msgs[i]}
 function resetGame(){document.getElementById('gameResult').textContent='Choose wisely. This is extremely scientific.'}
 const questions=[{q:'What should every good day include?',a:['A little laughter','A mountain of homework','A phone with 1% battery'],correct:0,why:'Exactly! A little laughter makes everything brighter. 😊'},{q:'If we disagree, what is the best move?',a:['Stop talking forever','Listen and talk kindly','Start a debate tournament'],correct:1,why:'Yes—kind communication wins. 🤍'},{q:'What is the best kind of surprise?',a:['A thoughtful little gesture','A surprise exam','A missing sock'],correct:0,why:'A thoughtful gesture can make someone’s whole day. 💞'}];
-let qi=0;
-function renderQuiz(){const q=questions[qi];document.getElementById('question').textContent=q.q;document.getElementById('quizResult').textContent='';const box=document.getElementById('quizOptions');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)})}
-function answer(i){const q=questions[qi];document.getElementById('quizResult').textContent=i===q.correct?q.why:'Nice try! The best answer is: '+q.a[q.correct]+'.';setTimeout(()=>{qi=(qi+1)%questions.length;renderQuiz()},1700)}
+let qi=0,quizScore=0,quizFinished=false;
+function renderQuiz(){
+ const q=questions[qi];
+ document.getElementById('quizFinal').hidden=true;
+ document.getElementById('question').textContent='Question '+(qi+1)+' of '+questions.length+': '+q.q;
+ document.getElementById('quizResult').textContent='';
+ const box=document.getElementById('quizOptions');box.innerHTML='';
+ q.a.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)});
+}
+function answer(i){
+ if(quizFinished)return;
+ const q=questions[qi],correct=i===q.correct;
+ if(correct)quizScore++;
+ document.getElementById('quizResult').textContent=correct?q.why:'Nice try! The best answer is: '+q.a[q.correct]+'.';
+ document.querySelectorAll('#quizOptions button').forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  qi++;
+  if(qi<questions.length){renderQuiz();}
+  else{showQuizResult();}
+ },1700);
+}
+function showQuizResult(){
+ quizFinished=true;
+ document.getElementById('question').textContent='Quiz complete! 🎉';
+ document.getElementById('quizOptions').innerHTML='';
+ document.getElementById('quizResult').textContent='';
+ document.getElementById('quizFinal').hidden=false;
+ document.getElementById('scoreHeading').textContent='Your score: '+quizScore+' / '+questions.length+' 💗';
+ let message=quizScore===3?'Perfect score! You nailed every answer. 🌟':quizScore===2?'So close to perfect! Sending you a big smile. 😊':'Thanks for playing! The best part is having fun. 💞';
+ document.getElementById('scoreText').textContent=message;
+ const text='My Barfi New Year quiz result: '+quizScore+' out of '+questions.length+'. '+message;
+ document.getElementById('quizWhatsApp').href='https://wa.me/923177443610?text='+encodeURIComponent(text);
+}
+function restartQuiz(){qi=0;quizScore=0;quizFinished=false;renderQuiz();}
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script>
 </body></html>
